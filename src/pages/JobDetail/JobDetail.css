@@ -1,0 +1,101 @@
+.job-detail {
+  padding-top: 120px;
+  padding-bottom: var(--space-12);
+}
+
+.job-detail-grid {
+  display: grid;
+  grid-template-cols: 2fr 1fr;
+  gap: var(--space-12);
+}
+
+.job-detail-header {
+  @apply bg-white rounded-2xl p-6 border border-gray-200 shadow-sm transition-all duration-300;
+  padding: var(--space-8);
+  margin-bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: linear-gradient(to bottom right, white, var(--bg-secondary));
+}
+
+.job-detail-logo {
+  width: 100px;
+  height: 100px;
+  background-color: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition-property: all;
+  transition-duration: 300ms;
+  background: white;
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  object-fit: contain;
+}
+
+.job-detail-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: var(--space-2);
+}
+
+.job-detail-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.job-detail-section {
+  @apply bg-white rounded-2xl p-6 border border-gray-200 shadow-sm transition-all duration-300;
+  margin-bottom: var(--space-8);
+}
+
+.job-detail-section__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.job-detail-req-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.job-detail-req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-weight: 500;
+}
+
+.job-detail-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.job-detail-apply-card {
+  @apply bg-white rounded-2xl p-6 border border-gray-200 shadow-sm transition-all duration-300;
+  position: sticky;
+  top: 100px;
+  background: var(--primary);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .job-detail-grid {
+    grid-template-cols: 1fr;
+  }
+}

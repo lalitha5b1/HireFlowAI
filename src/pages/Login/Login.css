@@ -1,0 +1,338 @@
+/* ============================================
+   LOGIN PAGE — Minimal Clean Card Design
+   Matches reference screenshot style
+   ============================================ */
+
+/* ── Page wrapper ──────────────────────────── */
+.sl-page {
+  min-height: 100vh;
+  background: #dde3ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle background blobs (matching screenshot's muted blue/gray tones) */
+.sl-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sl-blob--1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #b8c9dc 0%, transparent 70%);
+  top: -80px;
+  left: -80px;
+}
+
+.sl-blob--2 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #c5d4e0 0%, transparent 70%);
+  bottom: -60px;
+  right: -60px;
+}
+
+/* ── Card ──────────────────────────────────── */
+.sl-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 44px 48px 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+  animation: slFadeUp 0.35s ease forwards;
+}
+
+@keyframes slFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Logo ──────────────────────────────────── */
+.sl-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.sl-logo__icon {
+  width: 32px;
+  height: 32px;
+  background: #1a4f8a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: white;
+}
+
+.sl-logo__text {
+  font-size: 1rem;
+  color: #1a4f8a;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sl-logo__text strong {
+  font-weight: 800;
+}
+
+/* ── Headings ──────────────────────────────── */
+.sl-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 6px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.sl-subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 0 0 32px;
+}
+
+/* ── Pending notice ────────────────────────── */
+.sl-notice {
+  background: #eff6ff;
+  border-left: 3px solid #1a4f8a;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #1e40af;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ── Form ──────────────────────────────────── */
+.sl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Field ─────────────────────────────────── */
+.sl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sl-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ── Input ─────────────────────────────────── */
+.sl-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 0.875rem;
+  color: #1f2937;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.sl-input::placeholder {
+  color: #b0b8c4;
+  font-size: 0.85rem;
+}
+
+.sl-input:focus {
+  border-color: #1a4f8a;
+  box-shadow: 0 0 0 3px rgba(26, 79, 138, 0.1);
+}
+
+.sl-input--error {
+  border-color: #ef4444;
+}
+
+.sl-input--error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* ── Password wrapper ─────────────────────── */
+.sl-input-pw {
+  position: relative;
+}
+
+.sl-input-pw .sl-input {
+  padding-right: 42px;
+}
+
+.sl-pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.sl-pw-toggle:hover {
+  color: #4b5563;
+}
+
+/* ── Error text ───────────────────────────── */
+.sl-error {
+  font-size: 0.78rem;
+  color: #ef4444;
+  margin: 0;
+  padding-top: 2px;
+}
+
+/* ── Remember / Forgot row ─────────────────── */
+.sl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -4px;
+}
+
+.sl-remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: #6b7280;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sl-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: #1a4f8a;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.sl-forgot {
+  background: transparent;
+  border: none;
+  font-size: 0.82rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+
+.sl-forgot:hover {
+  color: #1a4f8a;
+}
+
+/* ── Submit button ─────────────────────────── */
+.sl-submit {
+  width: 100%;
+  padding: 12px;
+  background: #1a4f8a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 4px;
+}
+
+.sl-submit:hover:not(:disabled) {
+  background: #154080;
+  transform: translateY(-1px);
+}
+
+.sl-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sl-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── Spinner ───────────────────────────────── */
+.sl-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: slSpin 0.7s linear infinite;
+}
+
+@keyframes slSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Footer ────────────────────────────────── */
+.sl-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 22px 0 0;
+}
+
+.sl-link {
+  color: #1a4f8a;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.sl-link:hover {
+  color: #154080;
+  text-decoration: underline;
+}
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width: 480px) {
+  .sl-card {
+    padding: 36px 28px 32px;
+  }
+
+  .sl-title {
+    font-size: 1.5rem;
+  }
+}

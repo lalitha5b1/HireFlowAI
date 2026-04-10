@@ -1,0 +1,36 @@
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-secondary);
+}
+
+.layout-content {
+  display: flex;
+  flex: 1;
+  /* Navbar is fixed, so we add padding equal to navbar height */
+  padding-top: 70px;
+  position: relative;
+}
+
+.layout-main {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-6) var(--space-4);
+  /* Sidebar width is 260px, so main takes remaining space */
+  /* If sidebar is visible, padding left will be adjusted or sidebar is static block */
+  transition: padding var(--transition-normal);
+}
+
+@media (min-width: 1024px) {
+  .layout-main {
+    /* If user logged in and sidebar visible, make sure layout accounts for it */
+    /* Sidebar will be fixed or sticky */
+    padding-left: calc(260px + var(--space-6));
+    padding-right: var(--space-8);
+  }
+  
+  .layout-main--full {
+    padding-left: var(--space-8);
+  }
+}

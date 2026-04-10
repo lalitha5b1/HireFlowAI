@@ -1,0 +1,48 @@
+@import './theme.css';
+@import './animations.css';
+@import './responsive.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg-secondary text-text-primary scroll-smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* BEM-style Common Components */
+  .btn {
+    @apply inline-flex items-center justify-center font-bold px-6 py-3 rounded-xl transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn--primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5;
+  }
+  
+  .btn--secondary {
+    @apply btn bg-secondary text-white hover:bg-secondary-dark hover:shadow-lg hover:shadow-secondary/20 hover:-translate-y-0.5;
+  }
+  
+  .btn--outline {
+    @apply btn border-2 border-primary text-primary hover:bg-primary hover:text-white;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl p-6 border border-border-color shadow-sm transition-all duration-300;
+  }
+  
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-border-color bg-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder:text-gray-400;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-bold border capitalize;
+  }
+}
